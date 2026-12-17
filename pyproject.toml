@@ -55,9 +55,9 @@ requires = ["hatchling >= 1.26"]
 build-backend = "hatchling.build"
 
 [project.urls]
-Homepage = "https://github.com/ssc-ai/astroeasy"
-Issues = "https://github.com/ssc-ai/astroeasy/issues"
-Documentation = "https://github.com/ssc-ai/astroeasy#readme"
+Homepage = "https://github.com/sdakit/astroeasy"
+Issues = "https://github.com/sdakit/astroeasy/issues"
+Documentation = "https://github.com/sdakit/astroeasy#readme"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
