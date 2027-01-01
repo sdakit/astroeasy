@@ -10,8 +10,8 @@ class Detection:
     """A detected source in image coordinates.
 
     Attributes:
-        x: X pixel coordinate.
-        y: Y pixel coordinate.
+        x: X pixel coordinate, counted from 0 (the middle of the first pixel is 0.0).
+        y: Y pixel coordinate, counted from 0.
         flux: Source flux/brightness (optional).
     """
 

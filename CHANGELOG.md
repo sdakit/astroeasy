@@ -4,6 +4,16 @@ All notable changes to this project are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- **Solutions from astrometry.net were 1 px off in x and y for detections counted from 0.** The
+  detections were written for astrometry.net as they came, and it counts from 1. `Detection` is now
+  documented as counted from 0, which the native cascade tiers and `matched_stars` already assumed, and
+  the conversion is made when the file is written. **Callers that add 1 themselves must stop doing so**,
+  and must also drop any shift they take off solutions from the native tiers.
+
 ## [1.2.2] - 2026-08-04
 
 Release and development infrastructure only — no library code changed. Note
