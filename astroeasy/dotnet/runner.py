@@ -227,6 +227,9 @@ def _write_sources_fits(
 ) -> None:
     """Write detections to a FITS file for astrometry.net.
 
+    Detections count pixels from 0 and astrometry.net counts from 1, as FITS does, so 1 is added here.
+    The WCS it returns is then an ordinary FITS WCS: use it with origin 0 for places counted from 0.
+
     Args:
         detections: List of detections to write.
         output_path: Path to write the FITS file.
@@ -246,12 +249,12 @@ def _write_sources_fits(
     x_col = fits.Column(
         name="X",
         format="E",
-        array=np.array([d.x for d in limited_detections], dtype=np.float32),
+        array=np.array([d.x + 1 for d in limited_detections], dtype=np.float32),
     )
     y_col = fits.Column(
         name="Y",
         format="E",
-        array=np.array([d.y for d in limited_detections], dtype=np.float32),
+        array=np.array([d.y + 1 for d in limited_detections], dtype=np.float32),
     )
     flux_col = fits.Column(
         name="FLUX",

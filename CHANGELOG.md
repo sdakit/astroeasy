@@ -17,6 +17,11 @@ survey fields the image centre moved by up to 0.9″ (about a pixel) between two
 
 ### Fixed
 
+- **Solutions from astrometry.net were 1 px off in x and y for detections counted from 0.** The
+  detections were written for astrometry.net as they came, and it counts from 1. `Detection` is now
+  documented as counted from 0, which the native cascade tiers and `matched_stars` already assumed, and
+  the conversion is made when the file is written. **Callers that add 1 themselves must stop doing so**,
+  and must also drop any shift they take off solutions from the native tiers.
 - **The verify step read solve-field's default config, not astroeasy's.** Every solve runs solve-field
   twice: the solve, then `solve-field --verify <wcs>` to verify the solution and re-tweak its SIP terms.
   Only the solve was given the generated `astrometry.cfg`. The verify step fell back to the solver's

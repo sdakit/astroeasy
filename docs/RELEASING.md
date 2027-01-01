@@ -21,7 +21,7 @@ your account), add a GitHub publisher with **exactly** these values:
 
 | Field             | Value                |
 | ----------------- | -------------------- |
-| Owner             | `ssc-ai`             |
+| Owner             | `sdakit`             |
 | Repository        | `astroeasy`          |
 | Workflow name     | `python-publish.yml` |
 | Environment name  | `pypi`               |
