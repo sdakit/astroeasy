@@ -87,8 +87,8 @@ def field(tmp_path_factory) -> tuple[list[Detection], Path]:
     )  # fmt: skip
     assert built.returncode == 0, built.stdout[-2000:] + built.stderr[-2000:]
 
-    # solve-field reads x/y the FITS way, from 1: project with origin 1.
-    x, y = truth_map().wcs_world2pix(ra, dec, 1)
+    # Detections count pixels from 0; astroeasy adds the 1 that solve-field expects.
+    x, y = truth_map().wcs_world2pix(ra, dec, 0)
     inside = (x > 5) & (x < SIZE - 5) & (y > 5) & (y < SIZE - 5)
     detections = [
         Detection(x=float(a), y=float(b), flux=float(10 ** (-0.4 * (m - 20.0))))
